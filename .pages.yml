@@ -1,0 +1,270 @@
+media:
+  - name: siteImages
+    label: 站点图片（public）
+    input: public/assets/images
+    output: /assets/images
+    categories: [image]
+  - name: srcImages
+    label: 主题图片（src/assets）
+    input: src/assets/images
+    output: assets/images
+    categories: [image]
+  - name: postImages
+    label: 文章图片
+    input: src/content/posts/images
+    output: ./images
+    categories: [image]
+  - name: projectImages
+    label: 项目图片
+    input: src/content/projects/images
+    output: images
+    categories: [image]
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: src/content/posts
+    subfolders: true
+    filename: "{primary}.md"
+    view:
+      fields: [title, published, category, slug]
+      default: { sort: published, order: desc }
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: published
+        label: 发布日期
+        type: date
+        required: true
+      - name: updated
+        label: 更新日期
+        type: date
+        default: ""
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: pinned
+        label: 置顶
+        type: boolean
+        default: false
+      - name: description
+        label: 摘要
+        type: text
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: category
+        label: 分类
+        type: string
+      - name: image
+        label: 封面图
+        type: image
+        options:
+          media: postImages
+      - name: slug
+        label: URL 别名
+        type: string
+        description: "留空时使用文件名。建议使用英文、数字和连字符，例如 `my-first-post`。"
+      - name: lang
+        label: 语言
+        type: string
+      - name: author
+        label: 作者
+        type: string
+      - name: sourceLink
+        label: 原文链接
+        type: string
+      - name: licenseName
+        label: 许可证名称
+        type: string
+      - name: licenseUrl
+        label: 许可证链接
+        type: string
+      - name: comment
+        label: 允许评论
+        type: boolean
+        default: true
+      - name: password
+        label: 访问密码
+        type: string
+      - name: passwordHint
+        label: 密码提示
+        type: string
+      - name: series
+        label: 系列
+        type: string
+      - name: seriesOrder
+        label: 系列序号
+        type: number
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: dynamic
+    label: 动态
+    type: collection
+    path: src/content/dynamic
+    subfolders: false
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [published, location, pinned]
+      default: { sort: published, order: desc }
+    fields:
+      - name: published
+        label: 发布时间
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: Asia/Shanghai
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: pinned
+        label: 置顶
+        type: boolean
+        default: false
+      - name: location
+        label: 地点
+        type: string
+      - name: body
+        label: 内容
+        type: rich-text
+
+  - name: projects
+    label: 项目
+    type: collection
+    path: src/content/projects
+    subfolders: false
+    filename: "{primary}.md"
+    view:
+      fields: [title, status, published]
+      default: { sort: published, order: desc }
+    fields:
+      - name: title
+        label: 项目名称
+        type: string
+        required: true
+      - name: slug
+        label: URL 别名
+        type: string
+      - name: published
+        label: 发布日期
+        type: date
+        required: true
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: order
+        label: 排序权重
+        type: number
+        description: "数字越大越靠前。"
+      - name: description
+        label: 简介
+        type: text
+      - name: image
+        label: 封面图
+        type: image
+        options:
+          media: projectImages
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: status
+        label: 状态
+        type: string
+        default: "planning"
+      - name: lang
+        label: 语言
+        type: string
+      - name: link
+        label: 链接
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 名称
+            type: string
+          - name: icon
+            label: 图标
+            type: string
+          - name: value
+            label: 链接地址
+            type: string
+      - name: body
+        label: 项目说明
+        type: rich-text
+
+  - name: spec-pages
+    label: 页面源文件（高级）
+    type: group
+    items:
+      - name: about-page
+        label: 关于我（about.md）
+        type: file
+        path: src/content/spec/about.md
+        format: code
+      - name: friends-page
+        label: 友情链接（friends.mdx）
+        type: file
+        path: src/content/spec/friends.mdx
+        format: code
+      - name: guestbook-page
+        label: 留言板（guestbook.md）
+        type: file
+        path: src/content/spec/guestbook.md
+        format: code
+
+  - name: site-settings
+    label: 站点设置（原始代码编辑）
+    type: group
+    items:
+      - name: site-config
+        label: 站点标题/副标题/描述（siteConfig.ts）
+        type: file
+        path: src/config/siteConfig.ts
+        format: code
+      - name: background-wallpaper
+        label: 首页背景/Banner 文字（backgroundWallpaper.ts）
+        type: file
+        path: src/config/backgroundWallpaper.ts
+        format: code
+      - name: profile-config
+        label: 头像/昵称/简介/社交（profileConfig.ts）
+        type: file
+        path: src/config/profileConfig.ts
+        format: code
+      - name: announcement-config
+        label: 公告（announcementConfig.ts）
+        type: file
+        path: src/config/announcementConfig.ts
+        format: code
+      - name: navbar-config
+        label: 导航栏（navBarConfig.ts）
+        type: file
+        path: src/config/navBarConfig.ts
+        format: code
+      - name: sidebar-config
+        label: 侧边栏（sidebarConfig.ts）
+        type: file
+        path: src/config/sidebarConfig.ts
+        format: code
+      - name: friends-config
+        label: 友情链接配置（friendsConfig.ts）
+        type: file
+        path: src/config/friendsConfig.ts
+        format: code
+      - name: footer-config
+        label: 页脚（FooterConfig.html）
+        type: file
+        path: src/config/FooterConfig.html
+        format: code
+
+settings:
+  content:
+    merge: true
