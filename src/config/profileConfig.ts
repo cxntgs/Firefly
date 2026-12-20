@@ -6,13 +6,13 @@ export const profileConfig: ProfileConfig = {
 	// 1. public 目录（以 "/" 开头，不优化）："/assets/images/avatar.webp"
 	// 2. src 目录（不以 "/" 开头，自动优化但会增加构建时间，推荐）："assets/images/avatar.webp"
 	// 3. 远程 URL："https://example.com/avatar.jpg"
-	avatar: "assets/images/avatar.avif",
+	avatar: "/assets/images/858682b129a83c88764913f9943cca31.png",
 
 	// 名字
-	name: "XiaYe",
+	name: "抽象逆天高手",
 
 	// 个人签名
-	bio: "Hello, I'm XiaYe.",
+	bio: "总是要有所失才能有所悟吗",
 
 	// 链接配置
 	// 已经预装的图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons
